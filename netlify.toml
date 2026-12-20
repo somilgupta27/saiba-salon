@@ -42,3 +42,18 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Content-Security-Policy = "script-src 'none'; sandbox"
+
+# ── Appointment thank-you page ──
+# The page itself is produced by netlify/edge-functions/thank-you.js, which sets
+# its own headers. This repeats the robots header at the CDN level.
+[[headers]]
+  for = "/thank-you/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# publish = "." would otherwise serve the function source, tests and notes.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true

@@ -5,16 +5,37 @@
   "address_line1": "135 Massachusetts Ave",
   "address_line2": "Lexington, MA 02420",
   "maps_url": "https://maps.google.com/?q=135+Massachusetts+Ave,+Lexington,+MA+02420",
-  "vagaro_url": "https://www.vagaro.com",
+  "vagaro_url": "https://www.vagaro.com/Users/BusinessWidget.aspx?enc=MMLjhIwJMcwFQhXLL7ifVCfFnitWHHCTVYAH5Ir6PxpjMaxAnXduGbaqRTmZTsSygOkrtEiPcdwrM3t7Qw4SUbllEDf/Pib0F/tU6aE47vjbJ0Y+9zyElYhSjT3q+9a+IFS5HyA+N+EVNW0dA+iSvbu/672+5wvVQiL5qBfplZ3Ey2Hxcx/KiRyYkYRubR9VwpM01qa7AevhJh044YCwa5YKasF85wNd0EBi2pMEE6hApZHCc5u93gn7UAs6rEuuscr7DkXNBL40mUtVcn9kMSimrBEwth3eNU2YdanRPXMYbM3ox6jvYZdH0m8X9dqPGJ+Sae2xOs2BaedZMz/A0/AaAbIH9YZzWpO+G+UFoyvnD/eNGTmH4pDtRPNovj0stre7lyN6LSUBx3eBKRCWfrCfwVxDhzHThhWvXMQ2MpM1/BY8Am9UIVf342TDQ/MWxEMDU5C5vbCM8NhYAgKx4a0qDF7sjc/ljFeQX9Asjlk=",
   "facebook_url": "https://www.facebook.com/share/1F3pM3eAGK/?mibextid=wwXIfr",
   "instagram_url": "https://www.instagram.com/saibasalon",
   "hours": [
-    { "day": "Monday", "time": "10am – 7pm" },
-    { "day": "Tuesday", "time": "10am – 7pm" },
-    { "day": "Wednesday", "time": "10am – 7pm" },
-    { "day": "Thursday", "time": "10am – 7pm" },
-    { "day": "Friday", "time": "9am – 5pm" },
-    { "day": "Saturday", "time": "9am – 5pm" },
-    { "day": "Sunday", "time": "Closed" }
+    {
+      "day": "Monday",
+      "time": "10am – 7pm"
+    },
+    {
+      "day": "Tuesday",
+      "time": "10am – 7pm"
+    },
+    {
+      "day": "Wednesday",
+      "time": "Closed"
+    },
+    {
+      "day": "Thursday",
+      "time": "10am – 7pm"
+    },
+    {
+      "day": "Friday",
+      "time": "9am – 5pm"
+    },
+    {
+      "day": "Saturday",
+      "time": "9am – 5pm"
+    },
+    {
+      "day": "Sunday",
+      "time": "Closed"
+    }
   ]
 }

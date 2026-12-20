@@ -1,0 +1,99 @@
+/* Saiba — appointment thank-you page. Loaded after styles.css, which supplies
+   the reset, colour variables, .btn-book and the footer. */
+
+.ty-page {
+  --ivory: #fbf7ec;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+  background: var(--ivory);
+  overflow-x: hidden;
+}
+
+.ty-header { background: var(--forest); display: flex; justify-content: center; padding: 1rem 1rem 3rem; }
+.ty-logo { display: block; width: min(78vw, 400px); border-radius: 4px; }
+.ty-logo img { display: block; width: 100%; height: auto; }
+
+.ty-main { position: relative; overflow-x: clip; flex: 1; display: flex; justify-content: center; padding: 0 1.25rem 3.5rem; }
+.ty-card { position: relative; z-index: 1; width: 100%; max-width: 640px; text-align: center; }
+
+.ty-icon {
+  width: 84px; height: 84px; margin: -42px auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 6px var(--ivory), 0 10px 28px rgba(2,33,17,0.14);
+  color: var(--gold-deep);
+}
+.ty-icon svg { width: 46px; height: 46px; }
+
+.ty-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.9rem, 9vw, 4.2rem); line-height: 1.1; color: var(--forest); }
+.ty-subtitle { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.45rem, 4.6vw, 2rem); line-height: 1.25; color: var(--forest); }
+.ty-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 3vw, 1.15rem); color: var(--gold-deep); margin: 0.9rem auto 0; max-width: 30ch; line-height: 1.55; }
+.ty-tagline::after { content: ""; display: block; width: 48px; height: 1px; background: var(--gold); margin: 1.1rem auto; }
+.ty-text { color: var(--text-mid); font-size: 0.98rem; max-width: 46ch; margin: 0 auto 0.8rem; }
+
+.ty-home { display: inline-block; margin-top: 0.9rem; min-height: 48px; }
+.ty-home.btn-book:hover { background: var(--gold-light); }
+
+.ty-actions { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 500px; margin: 2rem auto 0; }
+.ty-actions a {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  height: 100%; min-height: 48px; padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border); border-radius: 3px;
+  background: var(--warm-white);
+  color: var(--forest); text-decoration: none;
+  font-size: 0.86rem; font-weight: 400; line-height: 1.35;
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+.ty-actions a:hover { border-color: var(--gold); color: var(--gold-deep); }
+.ty-actions svg { width: 19px; height: 19px; flex-shrink: 0; color: var(--gold-deep); }
+
+.ty-motto { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; letter-spacing: 0.08em; color: var(--forest); margin-top: 2.5rem; }
+
+.ty-page a:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+.ty-header a:focus-visible { outline-color: var(--gold-light); }
+.ty-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ty-sprig { position: absolute; bottom: 0; width: clamp(90px, 13vw, 170px); color: var(--gold); opacity: 0.28; pointer-events: none; }
+.ty-sprig svg { display: block; width: 100%; height: auto; }
+.ty-sprig--left { left: 3%; transform: rotate(8deg); transform-origin: bottom; }
+.ty-sprig--right { right: 3%; transform: scaleX(-1) rotate(8deg); transform-origin: bottom; }
+
+/* The shared footer colours are too faint to read; lift them here only. */
+.ty-footer.ty-footer .footer-logo { color: rgba(255,255,255,0.7); }
+.ty-footer.ty-footer .footer-copy { color: rgba(255,255,255,0.55); }
+
+@media (max-width: 900px) {
+  .ty-sprig { width: 80px; opacity: 0.16; }
+  .ty-sprig--left { left: -26px; }
+  .ty-sprig--right { right: -26px; }
+}
+@media (max-width: 600px) {
+  .ty-header { padding: 0.5rem 1rem 2.5rem; }
+  .ty-logo { width: min(68vw, 280px); }
+  .ty-icon { width: 68px; height: 68px; margin: -34px auto 0.6rem; }
+  .ty-icon svg { width: 38px; height: 38px; }
+  .ty-tagline { margin-top: 0.6rem; }
+  .ty-tagline::after { margin: 0.75rem auto; }
+  .ty-text { font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.6rem; }
+  .ty-home { display: block; max-width: 320px; margin: 0.8rem auto 0; padding: 0.85rem 1.5rem; }
+  .ty-actions a { font-size: 0.8rem; }
+}
+
+/* Gentle entrance, only for visitors who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ty-icon { animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+  .ty-title, .ty-subtitle, .ty-tagline, .ty-text, .ty-home { animation: fadeUp 0.9s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+  .ty-check { stroke-dasharray: 24; animation: tyDraw 0.7s 0.7s ease-out both; }
+}
+@keyframes tyDraw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+
+/* Short laptop screens: keep the homepage button above the fold. */
+@media (min-width: 601px) and (max-height: 800px) {
+  .ty-header { padding-top: 0.5rem; padding-bottom: 2.75rem; }
+  .ty-logo { width: 280px; }
+  .ty-tagline { margin-top: 0.5rem; }
+  .ty-tagline::after { margin: 0.75rem auto; }
+  .ty-home { margin-top: 0.4rem; }
+}
