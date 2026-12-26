@@ -160,7 +160,9 @@
                 url: str(b.url, '#')
               }));
           } else if (Array.isArray(cat.items)) {
-            existing.items = cat.items.filter(i => typeof i === 'string' && i.trim());
+            existing.items = cat.items.filter(i => (typeof i === 'string' && i.trim()) || (i && typeof i.name === 'string' && i.name.trim()));
+            existing.notes = Array.isArray(cat.notes) ? cat.notes : [];
+            existing.placeholder = str(cat.placeholder);
           }
 
           if (window.SaibaRefreshTile) {

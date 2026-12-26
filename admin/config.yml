@@ -88,7 +88,7 @@ collections:
 
   - name: "services"
     label: "Services & Products"
-    description: "The 9 service category tiles (title, photo, and the list of services shown when a visitor clicks in) plus the 4 retail brands shown under Products."
+    description: "The 10 service category tiles (title, photo, and the list of services shown when a visitor clicks in) plus the 4 retail brands shown under Products."
     files:
       - name: "services"
         label: "Services & Products"
@@ -109,7 +109,22 @@ collections:
                 name: "items"
                 widget: "list"
                 required: false
-                field: { label: "Service", name: "item", widget: "string" }
+                summary: "{{name}} {{price}}"
+                fields:
+                  - { label: "Service name", name: "name", widget: "string" }
+                  - { label: "Price (leave empty to hide)", name: "price", widget: "string", required: false }
+                  - { label: "Description", name: "description", widget: "text", required: false }
+                  - { label: "Subcategory heading", name: "group", widget: "string", required: false }
+                  - { label: "Promo price", name: "promo_price", widget: "string", required: false }
+                  - { label: "Promo start date (YYYY-MM-DD)", name: "promo_start", widget: "string", required: false }
+                  - { label: "Promo end date (YYYY-MM-DD)", name: "promo_end", widget: "string", required: false }
+                  - { label: "Promo note", name: "promo_note", widget: "string", required: false }
+              - label: "Pricing notes"
+                name: "notes"
+                widget: "list"
+                required: false
+                field: { label: "Note", name: "note", widget: "string" }
+              - { label: "Message shown when there are no services", name: "placeholder", widget: "string", required: false }
               - label: "Brands (Products category only)"
                 name: "brands"
                 widget: "list"

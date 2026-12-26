@@ -253,9 +253,15 @@
   /* ── ABOUT ── */
   #about { background: var(--cream); }
   #about .section-sub { font-size: 1.05rem; line-height: 1.85; color: #445048; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
-  .about-visual { position: relative; aspect-ratio: 1100 / 608; border-radius: 2px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(2,33,17,0.35); }
-  .about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: stretch; max-width: 1200px; margin: 0 auto; }
+  .about-visual { position: relative; margin: 0.75rem 0 0.5rem; border-radius: 2px; overflow: hidden; box-shadow: 0 24px 60px -24px rgba(2,33,17,0.35); }
+  .about-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; display: block; }
+  /* Below this width the text column gets too tall to sit beside a wide photo,
+     so stack them and show the whole picture. */
+  @media (max-width: 1100px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { aspect-ratio: 1600 / 983; margin: 0; }
+  }
   .about-values { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2.5rem; }
   .value-item { display: flex; gap: 1rem; align-items: flex-start; }
   .value-num { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); min-width: 2rem; padding-top: 0.15rem; }
@@ -280,6 +286,7 @@
   /* ── SERVICES STAGE (tiles ⇄ subview crossfade, same container) ── */
   .services-stage {
     display: grid;
+    scroll-margin-top: 90px;
     max-width: 1160px;
     margin: 0 auto;
   }
@@ -305,6 +312,9 @@
     transform: translateY(-10px);
     pointer-events: none;
     transition-delay: 0s;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.45s, transform 0.45s, max-height 0s 0.45s;
   }
   .category-tile {
     position: relative;
@@ -387,15 +397,21 @@
   .category-tile:hover .tile-cta-arrow,
   .category-tile:focus-visible .tile-cta-arrow { transform: translateX(4px); }
 
+  @media (min-width: 901px) {
+    .category-tile[data-category="monthly-specials"] { grid-column: 2; }
+  }
+
   /* ── SERVICES SUBVIEW ── */
   .services-subview {
-    max-width: 820px; margin: 0 auto;
+    max-width: 900px; margin: 0 auto;
+    max-height: 0; overflow: hidden;
     opacity: 0;
     transform: translateY(10px);
     pointer-events: none;
-    transition-delay: 0s;
+    transition: opacity 0.45s, transform 0.45s, max-height 0s 0.45s;
   }
   .services-stage.is-detail .services-subview {
+    max-height: none; overflow: visible;
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
@@ -434,10 +450,20 @@
     transition: background 0.28s ease;
   }
   .subservice-item:hover { background: rgba(206,150,68,0.07); }
-  .subservice-name { transition: transform 0.28s ease; }
-  .subservice-item:hover .subservice-name { transform: translateX(4px); }
-  .subservice-arrow { width: 14px; height: 14px; flex-shrink: 0; color: var(--gold); transition: transform 0.28s ease, color 0.28s ease; }
-  .subservice-item:hover .subservice-arrow { transform: translateX(5px); color: var(--gold-light); }
+
+  /* ── SERVICE MENU: name + price, description, divider ── */
+  .menu-group { grid-column: 1 / -1; margin-top: 2.25rem; padding: 0 1rem 0.25rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .menu-group:first-child { margin-top: 0; }
+  .menu-item { padding: 1.3rem 1rem; border-bottom: 0.5px solid rgba(255,255,255,0.15); }
+  .menu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .menu-name, .menu-price { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.25; }
+  .menu-name { min-width: 0; font-weight: 400; color: var(--warm-white); }
+  .menu-price { flex-shrink: 0; text-align: right; white-space: nowrap; font-weight: 600; color: var(--gold-light); }
+  .menu-desc { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.65; color: rgba(255,255,255,0.68); }
+  .menu-promo { margin-top: 0.4rem; font-size: 0.78rem; line-height: 1.6; color: var(--gold-light); }
+  .menu-placeholder { grid-column: 1 / -1; padding: 1.5rem 1rem; text-align: center; color: rgba(255,255,255,0.75); }
+  .menu-notes { margin-top: 1.5rem; padding: 0 1rem; }
+  .menu-note { font-size: 0.78rem; line-height: 1.7; color: rgba(255,255,255,0.6); }
 
   /* ── PRODUCTS: four professional-brand entries (reuses .subservice-list / .subservice-item) ── */
   .subservice-list--brands { column-gap: 3rem; }
