@@ -502,15 +502,14 @@
   /* ── OUR STORY ── */
   #our-story { background: var(--cream); }
   .our-story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
-  .our-story-photo { position: relative; height: 500px; background: var(--forest); border-radius: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .our-story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  .our-story-photo { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 480px; justify-self: center; background: var(--forest); border-radius: 2px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .our-story-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .our-story-photo-placeholder { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: var(--gold); opacity: 0.4; }
   .our-story-text { display: flex; flex-direction: column; justify-content: center; }
   .our-story-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.2rem, 2vw, 1.55rem); color: var(--forest); line-height: 1.7; margin-bottom: 2rem; }
   .our-story-signature { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
   @media (max-width: 900px) {
     .our-story-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .our-story-photo { height: 320px; }
   }
 
   /* ── TEAM ── */
@@ -534,11 +533,10 @@
   #gallery .section-sub { color: rgba(255,255,255,0.65); }
   #gallery .section-eyebrow { color: var(--gold-light); }
   .gallery-header { max-width: 1100px; margin: 0 auto 3rem; }
-  .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: 210px 210px; gap: 0.75rem; max-width: 1100px; margin: 0 auto; }
-  .gallery-item { background: var(--forest); border-radius: 2px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; max-width: 1100px; margin: 0 auto; }
+  .gallery-item { aspect-ratio: 3 / 2; background: var(--forest); border-radius: 2px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
   .gallery-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
-  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
   .gallery-placeholder { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; font-style: italic; color: rgba(255,255,255,0.18); text-align: center; padding: 1rem; }
   .gallery-overlay { position: absolute; inset: 0; background: rgba(206,150,68,0); transition: background 0.3s; display: flex; align-items: center; justify-content: center; }
   .gallery-item:hover .gallery-overlay { background: rgba(206,150,68,0.14); }
@@ -665,15 +663,10 @@
     .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     .services-grid, .team-grid, .testimonials-grid { grid-template-columns: 1fr; }
     .services-categories { grid-template-columns: repeat(2, 1fr); }
-    /* grid-auto-rows gives every row (including ones the mosaic spans via
-       grid-row: span 2) a real height. Without it, rows sized only "auto"
-       collapse toward 0, because .gallery-item's only child is an
-       absolutely-positioned <img> (for object-fit: cover) that contributes
-       no intrinsic height for "auto" to measure — this is what was making
-       the gallery look empty on phones and narrow tablets. */
-    .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
-    .gallery-item:first-child { grid-column: span 2; }
-    .gallery-item:nth-child(4) { grid-column: span 2; }
+    /* Each tile gets its height from aspect-ratio (the photos are 3:2), so
+       rows never collapse around the absolutely-positioned <img>. */
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child, .gallery-item:last-child { grid-column: span 2; grid-row: auto; aspect-ratio: 3 / 2; }
     footer { flex-direction: column; gap: 1.5rem; text-align: center; }
     .footer-links { flex-wrap: wrap; justify-content: center; }
     .hero-ctas { flex-direction: column; align-items: center; }
@@ -708,7 +701,6 @@
     .section-title { font-size: clamp(1.75rem, 7vw, 2.5rem); }
     .about-grid { gap: 2rem; }
     .our-story-inner { gap: 2rem; }
-    .our-story-photo { height: 280px; }
     .our-story-quote { font-size: 1.05rem; }
     .services-grid { gap: 0; }
     .service-card { padding: 1.75rem 1.25rem; }
@@ -723,7 +715,7 @@
     .subservice-item { font-size: 1.05rem; padding: 1.3rem 0.5rem; }
     .team-grid { gap: 1.25rem; }
     .gallery-grid { grid-template-columns: 1fr; }
-    .gallery-item:first-child, .gallery-item:nth-child(4) { grid-column: span 1; }
+    .gallery-item:first-child, .gallery-item:last-child { grid-column: span 1; }
     .booking-box { padding: 1.75rem 1.25rem; }
     .hours-grid { grid-template-columns: 1fr; }
     footer { padding: 2rem 1.25rem; }

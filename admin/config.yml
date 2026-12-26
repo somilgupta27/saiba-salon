@@ -159,7 +159,7 @@ collections:
 
   - name: "gallery"
     label: "Gallery"
-    description: "The 5 photos shown in the Gallery section."
+    description: "The 6 photos shown in the Gallery section."
     files:
       - name: "gallery"
         label: "Gallery"
@@ -170,8 +170,8 @@ collections:
             widget: "list"
             allow_add: false
             allow_delete: false
-            max: 5
-            min: 5
+            max: 6
+            min: 6
             summary: "{{label}}"
             fields:
               - { label: "Label", name: "label", widget: "string" }

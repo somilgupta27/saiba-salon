@@ -1,8 +1,10 @@
 {
   "items": [
-    { "label": "The Saiba Space", "photo": "assets/images/gallery-1-the-saiba-space.jpg" },
-    { "label": "Facials", "photo": "assets/images/gallery-2-facials.jpg" },
-    { "label": "Massage", "photo": "assets/images/gallery-3-massage.jpg" },
-    { "label": "Hair", "photo": "assets/images/gallery-4-hair.jpg" }
+    { "label": "Reception", "photo": "assets/images/gallery-reception.webp" },
+    { "label": "Styling Stations", "photo": "assets/images/gallery-styling-stations.webp" },
+    { "label": "Lounge", "photo": "assets/images/gallery-lounge.webp" },
+    { "label": "Wash Stations", "photo": "assets/images/gallery-wash-stations.webp" },
+    { "label": "Our Products", "photo": "assets/images/gallery-products.webp" },
+    { "label": "Color Bar", "photo": "assets/images/gallery-color-bar.webp" }
   ]
 }
