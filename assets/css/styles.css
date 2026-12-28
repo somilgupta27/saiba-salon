@@ -260,7 +260,10 @@
      so stack them and show the whole picture. */
   @media (max-width: 1100px) {
     .about-grid { grid-template-columns: 1fr; }
-    .about-visual { aspect-ratio: 1600 / 983; margin: 0; }
+    /* Let the photo sit in normal flow and set its own height. Safari sizes a
+       box that holds only an absolutely positioned image as 0 and hides it. */
+    .about-visual { width: 100%; margin: 0; }
+    .about-photo { position: static; height: auto; }
   }
   .about-values { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2.5rem; }
   .value-item { display: flex; gap: 1rem; align-items: flex-start; }
