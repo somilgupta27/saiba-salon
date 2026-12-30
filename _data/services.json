@@ -22,8 +22,13 @@
           "description": "A clean, tailored clipper cut with precise shaping and finishing."
         },
         {
-          "name": "Children’s Haircut",
-          "price": "$60+",
+          "name": "Children’s Haircut (Under 10)",
+          "price": "$50",
+          "description": "A comfortable, age-appropriate haircut tailored to your child’s style."
+        },
+        {
+          "name": "Junior Haircut (Ages 10-17)",
+          "price": "$70",
           "description": "A comfortable, age-appropriate haircut tailored to your child’s style."
         },
         {
@@ -49,15 +54,9 @@
       "type": "items",
       "items": [
         {
-          "name": "Root Retouch",
+          "name": "Root Retouch / Single-Process Color",
           "price": "$90+",
           "description": "Refreshes new growth to maintain a seamless, even hair color.",
-          "group": "Hair Color & Dimension"
-        },
-        {
-          "name": "Single-Process Color",
-          "price": "$100+",
-          "description": "A single color application for an even, refreshed look from roots to ends.",
           "group": "Hair Color & Dimension"
         },
         {
@@ -104,13 +103,13 @@
         },
         {
           "name": "Color Correction",
-          "price": "Upon Consultation",
+          "price": "$120+",
           "description": "A customized color service to address unwanted tones or uneven results.",
           "group": "Hair Color & Dimension"
         },
         {
-          "name": "Bleach Retouch",
-          "price": "Upon Consultation",
+          "name": "Lightener Retouch",
+          "price": "$100+",
           "description": "Lightens new growth to refresh an existing blonde or pre-lightened look.",
           "group": "Hair Color & Dimension"
         },
@@ -118,12 +117,6 @@
           "name": "Root Retouch & Haircut",
           "price": "$180+",
           "description": "Root color refresh paired with a personalized haircut and blowout.",
-          "group": "Color & Haircut"
-        },
-        {
-          "name": "Single-Process Color & Haircut",
-          "price": "$190+",
-          "description": "Even, refreshed color paired with a customized haircut and blowout.",
           "group": "Color & Haircut"
         },
         {
@@ -154,12 +147,6 @@
           "name": "Root Retouch & Blow-Dry",
           "price": "$155+",
           "description": "A root color refresh finished with a polished blowout.",
-          "group": "Color & Blow-Dry"
-        },
-        {
-          "name": "Single-Process Color & Blow-Dry",
-          "price": "$165+",
-          "description": "A complete color refresh finished with a professional blowout.",
           "group": "Color & Blow-Dry"
         },
         {
@@ -237,7 +224,7 @@
         {
           "name": "Signature Hair Oil Treatment",
           "price": "$120",
-          "description": "A nourishing hair and scalp oil ritual for softness, shine and relaxation.",
+          "description": "Inspired by ancient hair-oiling traditions, this luxurious treatment combines warm herbal oil with a soothing scalp massage to nourish the hair, restore moisture and promote deep relaxation.",
           "group": "Texture & Hair Treatments"
         }
       ]
@@ -292,7 +279,7 @@
         },
         {
           "name": "Eyebrow + Upper Lip Threading",
-          "price": "$35",
+          "price": "$40",
           "description": "Eyebrow shaping and upper lip hair removal with thread.",
           "group": "Threading"
         },

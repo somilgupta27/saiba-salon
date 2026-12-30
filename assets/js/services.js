@@ -27,7 +27,8 @@
         {"name": "Signature Haircut", "price": "$90+", "description": "A personalized cut with consultation, shampoo and a polished blowout."},
         {"name": "Signature Blowout", "price": "$65+", "description": "A professional wash and blow-dry for smooth, beautifully styled hair."},
         {"name": "Precision Clipper Cut", "price": "$55", "description": "A clean, tailored clipper cut with precise shaping and finishing."},
-        {"name": "Children’s Haircut", "price": "$60+", "description": "A comfortable, age-appropriate haircut tailored to your child’s style."},
+        {"name": "Children’s Haircut (Under 10)", "price": "$50", "description": "A comfortable, age-appropriate haircut tailored to your child’s style."},
+        {"name": "Junior Haircut (Ages 10-17)", "price": "$70", "description": "A comfortable, age-appropriate haircut tailored to your child’s style."},
         {"name": "Bang Trim", "price": "$20", "description": "A quick fringe refresh to maintain your desired shape."},
         {"name": "Formal & Bridal Styling", "price": "$120+", "description": "Elegant, customized hairstyles for weddings and special occasions."}
       ],
@@ -49,8 +50,7 @@
       // angled color brush
       icon: '<path d="M24 8L14 18"/><path d="M24 8c1.8-1.8 4-1.8 4 0s-2.2 5.8-4 4L24 8Z"/><path d="M14 18l-3 7 4-1z"/>',
       items: [
-        {"name": "Root Retouch", "price": "$90+", "description": "Refreshes new growth to maintain a seamless, even hair color.", "group": "Hair Color & Dimension"},
-        {"name": "Single-Process Color", "price": "$100+", "description": "A single color application for an even, refreshed look from roots to ends.", "group": "Hair Color & Dimension"},
+        {"name": "Root Retouch / Single-Process Color", "price": "$90+", "description": "Refreshes new growth to maintain a seamless, even hair color.", "group": "Hair Color & Dimension"},
         {"name": "Partial Highlights", "price": "$175+", "description": "Strategically placed highlights to brighten and add dimension.", "group": "Hair Color & Dimension"},
         {"name": "Full Highlights", "price": "$225+", "description": "Highlights throughout the hair for an overall brighter, dimensional finish.", "group": "Hair Color & Dimension"},
         {"name": "Partial Balayage", "price": "$180+", "description": "Hand-painted lightening in selected areas for a softly blended look.", "group": "Hair Color & Dimension"},
@@ -58,16 +58,14 @@
         {"name": "Toner & Gloss Add-On", "price": "$45", "description": "Refines your hair tone and enhances shine for a polished finish.", "group": "Hair Color & Dimension"},
         {"name": "Lowlights", "price": "$50", "description": "Adds deeper tones for richness, contrast and dimension.", "group": "Hair Color & Dimension"},
         {"name": "Natural Henna Color", "price": "$90", "description": "Plant-based hair color that creates warm tones and natural-looking depth.", "group": "Hair Color & Dimension"},
-        {"name": "Color Correction", "price": "Upon Consultation", "description": "A customized color service to address unwanted tones or uneven results.", "group": "Hair Color & Dimension"},
-        {"name": "Bleach Retouch", "price": "Upon Consultation", "description": "Lightens new growth to refresh an existing blonde or pre-lightened look.", "group": "Hair Color & Dimension"},
+        {"name": "Color Correction", "price": "$120+", "description": "A customized color service to address unwanted tones or uneven results.", "group": "Hair Color & Dimension"},
+        {"name": "Lightener Retouch", "price": "$100+", "description": "Lightens new growth to refresh an existing blonde or pre-lightened look.", "group": "Hair Color & Dimension"},
         {"name": "Root Retouch & Haircut", "price": "$180+", "description": "Root color refresh paired with a personalized haircut and blowout.", "group": "Color & Haircut"},
-        {"name": "Single-Process Color & Haircut", "price": "$190+", "description": "Even, refreshed color paired with a customized haircut and blowout.", "group": "Color & Haircut"},
         {"name": "Partial Highlights & Haircut", "price": "$265+", "description": "Targeted brightness and dimension paired with a tailored haircut and blowout.", "group": "Color & Haircut"},
         {"name": "Full Highlights & Haircut", "price": "$315+", "description": "All-over highlighting paired with a personalized haircut and blowout.", "group": "Color & Haircut"},
         {"name": "Partial Balayage & Haircut", "price": "$270+", "description": "Soft, hand-painted highlights paired with a haircut and blowout.", "group": "Color & Haircut"},
         {"name": "Full Balayage & Haircut", "price": "$340+", "description": "Customized, hand-painted dimension paired with a haircut and blowout.", "group": "Color & Haircut"},
         {"name": "Root Retouch & Blow-Dry", "price": "$155+", "description": "A root color refresh finished with a polished blowout.", "group": "Color & Blow-Dry"},
-        {"name": "Single-Process Color & Blow-Dry", "price": "$165+", "description": "A complete color refresh finished with a professional blowout.", "group": "Color & Blow-Dry"},
         {"name": "Partial Highlights & Blow-Dry", "price": "$240+", "description": "Strategically placed highlights finished with a beautifully styled blowout.", "group": "Color & Blow-Dry"},
         {"name": "Full Highlights & Blow-Dry", "price": "$290+", "description": "Highlights throughout the hair, followed by a polished blowout.", "group": "Color & Blow-Dry"},
         {"name": "Partial Balayage & Blow-Dry", "price": "$245+", "description": "Soft, hand-painted brightness finished with a professional blowout.", "group": "Color & Blow-Dry"},
@@ -82,7 +80,7 @@
       icon: '<path d="M8 16c3-4 8-6 12-6s7 2 8 4"/><path d="M9 22c3 2 7 3 10 3s7-1 9-3"/><path d="M9 22l-2 2M12 24l-1.5 2.5M16 25l-1 3M20 25l1 3M24 24l1.5 2.5"/>',
       items: [
         {"name": "Eyebrow Threading", "price": "$30", "description": "Precise thread hair removal for beautifully shaped eyebrows.", "group": "Threading"},
-        {"name": "Eyebrow + Upper Lip Threading", "price": "$35", "description": "Eyebrow shaping and upper lip hair removal with thread.", "group": "Threading"},
+        {"name": "Eyebrow + Upper Lip Threading", "price": "$40", "description": "Eyebrow shaping and upper lip hair removal with thread.", "group": "Threading"},
         {"name": "Upper Lip Threading", "price": "$15", "description": "Targeted thread hair removal for a clean, smooth upper lip.", "group": "Threading"},
         {"name": "Chin Threading", "price": "$20", "description": "Precise removal of unwanted chin hair using thread.", "group": "Threading"},
         {"name": "Full Face Threading", "price": "$80", "description": "Thread hair removal across the face for a smooth, refined finish.", "group": "Threading"},
@@ -118,7 +116,7 @@
         {"name": "Permanent Wave (Perm)", "price": "$150", "description": "Creates customized curls or waves for lasting texture and volume.", "group": "Texture & Hair Treatments"},
         {"name": "Deep Conditioning Treatment", "price": "$45", "description": "Intensive conditioning to replenish moisture and softness.", "group": "Texture & Hair Treatments"},
         {"name": "Bond Repair Treatment", "price": "$50", "description": "Helps strengthen and improve the feel of chemically treated or damaged hair.", "group": "Texture & Hair Treatments"},
-        {"name": "Signature Hair Oil Treatment", "price": "$120", "description": "A nourishing hair and scalp oil ritual for softness, shine and relaxation.", "group": "Texture & Hair Treatments"}
+        {"name": "Signature Hair Oil Treatment", "price": "$120", "description": "Inspired by ancient hair-oiling traditions, this luxurious treatment combines warm herbal oil with a soothing scalp massage to nourish the hair, restore moisture and promote deep relaxation.", "group": "Texture & Hair Treatments"}
       ]
     },
     'spa-rituals': {
